@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
-import { ScanFace, Eye, EyeOff } from "lucide-react";
+import { ScanFace, Eye, EyeOff, Sparkles } from "lucide-react";
 
 interface AuthFormProps {
   onLogin?: (email: string, password: string) => void;
@@ -31,30 +31,31 @@ export default function AuthForm({ onLogin, onRegister, onFaceLogin }: AuthFormP
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto p-6">
+    <Card className="w-full max-w-md mx-auto p-8 border-0 bg-card/80 backdrop-blur-xl shadow-2xl">
       <Tabs defaultValue="login" className="w-full">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="login" data-testid="tab-login">Login</TabsTrigger>
-          <TabsTrigger value="register" data-testid="tab-register">Register</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2 h-12 bg-muted/50">
+          <TabsTrigger value="login" data-testid="tab-login" className="text-base">Sign In</TabsTrigger>
+          <TabsTrigger value="register" data-testid="tab-register" className="text-base">Sign Up</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="login" className="space-y-4 mt-4">
-          <form onSubmit={handleLogin} className="space-y-4">
+        <TabsContent value="login" className="space-y-6 mt-6">
+          <form onSubmit={handleLogin} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="login-email">Email</Label>
+              <Label htmlFor="login-email" className="text-base">Email Address</Label>
               <Input
                 id="login-email"
                 type="email"
                 placeholder="your@email.com"
                 value={loginData.email}
                 onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
+                className="h-12 text-base bg-muted/30"
                 data-testid="input-login-email"
                 required
               />
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="login-password">Password</Label>
+              <Label htmlFor="login-password" className="text-base">Password</Label>
               <div className="relative">
                 <Input
                   id="login-password"
@@ -62,6 +63,7 @@ export default function AuthForm({ onLogin, onRegister, onFaceLogin }: AuthFormP
                   placeholder="••••••••"
                   value={loginData.password}
                   onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
+                  className="h-12 text-base pr-12 bg-muted/30"
                   data-testid="input-login-password"
                   required
                 />
@@ -69,83 +71,87 @@ export default function AuthForm({ onLogin, onRegister, onFaceLogin }: AuthFormP
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="absolute right-0 top-0 h-full"
+                  className="absolute right-0 top-0 h-12"
                   onClick={() => setShowPassword(!showPassword)}
                   data-testid="button-toggle-password"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </Button>
               </div>
             </div>
 
-            <Button type="submit" className="w-full" data-testid="button-login-submit">
+            <Button type="submit" className="w-full h-12 text-base bg-gradient-to-r from-primary to-chart-3 shadow-lg shadow-primary/25" data-testid="button-login-submit">
               Sign In
             </Button>
           </form>
 
           <div className="relative">
             <Separator />
-            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-2 text-xs text-muted-foreground">
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-3 text-sm text-muted-foreground">
               or continue with
             </span>
           </div>
 
           <Button
             variant="outline"
-            className="w-full"
+            className="w-full h-12 text-base bg-gradient-to-br from-chart-3/10 to-primary/10 border-primary/20 hover:border-primary/40"
             onClick={() => {
               console.log('Face login clicked');
               onFaceLogin?.();
             }}
             data-testid="button-face-login"
           >
-            <ScanFace className="w-4 h-4 mr-2" />
+            <ScanFace className="w-5 h-5 mr-2" />
             Face Login
+            <Sparkles className="w-4 h-4 ml-2 text-primary" />
           </Button>
         </TabsContent>
 
-        <TabsContent value="register" className="space-y-4 mt-4">
-          <form onSubmit={handleRegister} className="space-y-4">
+        <TabsContent value="register" className="space-y-6 mt-6">
+          <form onSubmit={handleRegister} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="register-name">Full Name</Label>
+              <Label htmlFor="register-name" className="text-base">Full Name</Label>
               <Input
                 id="register-name"
                 type="text"
                 placeholder="John Doe"
                 value={registerData.name}
                 onChange={(e) => setRegisterData({ ...registerData, name: e.target.value })}
+                className="h-12 text-base bg-muted/30"
                 data-testid="input-register-name"
                 required
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="register-email">Email</Label>
+              <Label htmlFor="register-email" className="text-base">Email Address</Label>
               <Input
                 id="register-email"
                 type="email"
                 placeholder="your@email.com"
                 value={registerData.email}
                 onChange={(e) => setRegisterData({ ...registerData, email: e.target.value })}
+                className="h-12 text-base bg-muted/30"
                 data-testid="input-register-email"
                 required
               />
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="register-password">Password</Label>
+              <Label htmlFor="register-password" className="text-base">Password</Label>
               <Input
                 id="register-password"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="••••••••"
                 value={registerData.password}
                 onChange={(e) => setRegisterData({ ...registerData, password: e.target.value })}
+                className="h-12 text-base bg-muted/30"
                 data-testid="input-register-password"
                 required
               />
             </div>
 
-            <Button type="submit" className="w-full" data-testid="button-register-submit">
+            <Button type="submit" className="w-full h-12 text-base bg-gradient-to-r from-primary to-chart-3 shadow-lg shadow-primary/25" data-testid="button-register-submit">
               Create Account
             </Button>
           </form>
